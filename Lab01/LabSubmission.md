@@ -125,11 +125,13 @@ Without MFA, the explicit Deny prevents the user from performing restricted acti
 I also confirmed on the Nimbus Dashboard that James had successfully enrolled in MFA.
 
 Q17
-Mallory appeared on the Nimbus Dashboard as an untracked IAM user. This showed that the account existed in IAM but was not registered through the Nimbus onboarding application.
+Mallory was created by the cloud-computing-lab IAM user on November 18, 2026, at 10:45:06 PM CST.
 
-I ran the investigation script and found no matching S3 audit entries for Mallory. The script also did not return a matching CloudTrail event identifying the creator.
+I identified the account that created Mallory by searching CloudTrail for the CreateUser event in the us-east-1 region.
 
-The reason the S3 audit trail does not show the creation is that the account was created outside the application. CloudTrail records AWS API activities, while the application audit trail records activities performed through Nimbus.
+Mallory appeared on the Nimbus Dashboard as an untracked user because the account was created directly in IAM rather than through the Nimbus onboarding application.
+
+This explains why CloudTrail recorded the activity while the S3 application audit trail did not contain a matching entry.
 
 Q18
 Using AWS IAM Identity Center with an external identity provider would reduce the need to create individual IAM users, temporary passwords, and long-term access keys.
@@ -138,7 +140,7 @@ MFA would still be important, but it could be enforced through the identity prov
 
 Drift detection would still be necessary to identify differences between approved access and actual permissions.
 
-One risk with this approach is that if the identity provider is compromised, multiple AWS accounts and applications could be affected. I would require strong MFA, monitor changes to access assignments, and maintain protected emergency access accounts. [7]
+One risk with this approach is that if the identity provider is compromised, WS accounts and applications could be affected. I would require strong MFA, monitor changes to access assignments, and maintain protected emergency access accounts. [7]
 
 Q19
 Token rotation works without restarting the services because AWS Secrets Manager keeps both the current and previous versions of the token.
