@@ -32,6 +32,8 @@ Using Secrets Manager is a better option because it allows the password to be st
 Q6
 Block Public Access prevents the S3 bucket from being publicly accessible, but it does not stop an authorized user from making an unencrypted request. The TLS-only bucket policy prevents access through insecure HTTP connections. This helps protect data while it is being transmitted.
 
+I tested this control by sending an HTTP request to the S3 bucket, which returned an AccessDenied error. I then repeated the request using HTTPS, and it was successful. This confirmed that the bucket policy was working as intended.
+
 Q7
 Customer-managed KMS keys give an organization more control over its encryption keys compared to the default encryption used in this lab.
 I would separate the key administrators from the users of the key. The administrators would manage the key, while authorized application roles would have permission to encrypt or decrypt data as needed.
